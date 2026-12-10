@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+.vercel
+coverage
+.env
+*.log
+.DS_Store
+playwright-report
+test-results
+*.tsbuildinfo
+.runs
+apps/site/next-env.d.ts
+apps/review/public/overlay

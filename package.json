@@ -1,0 +1,38 @@
+{
+  "name": "live-review",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck && tsc -p tsconfig.e2e.json",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "coverage": "pnpm -r --workspace-concurrency=1 test --coverage",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && node scripts/check-deps.mjs && node scripts/check-escape-hatches.mjs && node scripts/check-docs-paths.mjs && node scripts/check-intervals.mjs && node --test \"scripts/*.test.mjs\" && node scripts/check-isolated-tests.mjs",
+    "size": "pnpm --filter @live-review/review build:overlay && size-limit",
+    "e2e": "playwright test",
+    "e2e:build": "PROD_BUILD=1 playwright test",
+    "smoke": "playwright test -c playwright.smoke.config.ts",
+    "verify": "pnpm check && pnpm size && pnpm e2e && pnpm e2e:build"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@size-limit/file": "14.3.0",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "size-limit": "14.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

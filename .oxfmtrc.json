@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "ignorePatterns": [
+    "**/node_modules",
+    "**/dist",
+    "**/.next",
+    "**/public/overlay",
+    "pnpm-lock.yaml",
+    "apps/site/prismicio-types.d.ts",
+    "apps/site/customtypes",
+    "apps/site/src/slices/*/model.json",
+    "apps/site/fixtures",
+    ".runs",
+    "tests/fixtures",
+    ".claude",
+    "**/*.md"
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "name": "overlay /overlay/v1.js",
+    "path": "apps/review/dist/overlay/v1.js",
+    "limit": "15 KB",
+    "gzip": true
+  }
+]
