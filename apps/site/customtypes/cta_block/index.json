@@ -1,0 +1,38 @@
+{
+  "format": "custom",
+  "id": "cta_block",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "title": {
+        "config": {
+          "label": "Title"
+        },
+        "type": "Text"
+      },
+      "text": {
+        "config": {
+          "label": "Text",
+          "multi": "paragraph,strong,em,hyperlink"
+        },
+        "type": "StructuredText"
+      },
+      "button": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Button"
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "CTA Block",
+  "repeatable": true,
+  "status": true
+}

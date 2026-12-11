@@ -1,0 +1,36 @@
+{
+  "id": "reveal_banner",
+  "name": "Reveal Banner",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        },
+        "badge": {
+          "config": {
+            "label": "Badge"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

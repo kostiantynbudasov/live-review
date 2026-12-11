@@ -1,0 +1,8 @@
+{
+  "repositoryName": "cabf5147",
+  "libraries": ["./src/slices"],
+  "routes": [
+    { "type": "homepage", "path": "/" },
+    { "type": "page", "path": "/:uid" }
+  ]
+}

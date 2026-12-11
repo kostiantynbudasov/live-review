@@ -1,0 +1,74 @@
+{
+  "id": "mixed_cards",
+  "name": "Mixed Cards",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "items": {
+          "config": {
+            "fields": {
+              "kind": {
+                "config": {
+                  "default_value": "Quote",
+                  "label": "Kind",
+                  "options": [
+                    "Quote",
+                    "Stat",
+                    "Image"
+                  ]
+                },
+                "type": "Select"
+              },
+              "quote_text": {
+                "config": {
+                  "label": "Quote text"
+                },
+                "type": "Text"
+              },
+              "quote_author": {
+                "config": {
+                  "label": "Quote author"
+                },
+                "type": "Text"
+              },
+              "stat_value": {
+                "config": {
+                  "label": "Stat value"
+                },
+                "type": "Text"
+              },
+              "stat_label": {
+                "config": {
+                  "label": "Stat label"
+                },
+                "type": "Text"
+              },
+              "image": {
+                "config": {
+                  "label": "Image"
+                },
+                "type": "Image"
+              }
+            },
+            "label": "Items"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

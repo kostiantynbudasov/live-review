@@ -1,0 +1,185 @@
+{
+  "id": "page-about",
+  "uid": "about",
+  "url": "/about",
+  "type": "page",
+  "href": "https://live-review-demo.cdn.prismic.io/api/v2/documents/search?ref=fixture&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22page-about%22%29+%5D%5D",
+  "tags": [],
+  "first_publication_date": "2026-12-10T10:00:00+0000",
+  "last_publication_date": "2026-12-10T10:00:00+0000",
+  "slugs": [
+    "about"
+  ],
+  "linked_documents": [],
+  "lang": "en-us",
+  "alternate_languages": [],
+  "data": {
+    "meta_title": "About \u2014 Northwind Studio",
+    "meta_description": "Two card grids with distinct instance ids.",
+    "slices": [
+      {
+        "id": "nav_bar$3a1f4c2e-5b6d-4e7f-8a9b-0c1d2e3f4a5b",
+        "slice_type": "nav_bar",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "brand": "Northwind Studio",
+          "links": [
+            {
+              "link": {
+                "link_type": "Document",
+                "id": "page-about",
+                "uid": "about",
+                "type": "page",
+                "tags": [],
+                "lang": "en-us",
+                "slug": "about",
+                "isBroken": false,
+                "url": "/about",
+                "text": "About"
+              }
+            },
+            {
+              "link": {
+                "link_type": "Web",
+                "url": "https://prismic.io/docs",
+                "text": "Docs",
+                "target": "_blank"
+              }
+            },
+            {
+              "link": {
+                "link_type": "Web",
+                "url": "https://github.com",
+                "text": "GitHub",
+                "target": "_blank"
+              }
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "card_grid$aaaa1111-2222-4333-8444-555566667777",
+        "slice_type": "card_grid",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "cards": [
+            {
+              "title": "Slice-anchored \u00b7 A",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "Pins and cursors are stored as a slice id plus ratios inside its box.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            },
+            {
+              "title": "Cross-origin \u00b7 A",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "The site and the review app are different sites; messages are validated on both ends.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            },
+            {
+              "title": "Honest orphans \u00b7 A",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "Delete a slice and its thread becomes orphaned instead of floating.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "card_grid$bbbb1111-2222-4333-8444-555566667777",
+        "slice_type": "card_grid",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "cards": [
+            {
+              "title": "Slice-anchored \u00b7 B",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "Pins and cursors are stored as a slice id plus ratios inside its box.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            },
+            {
+              "title": "Cross-origin \u00b7 B",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "The site and the review app are different sites; messages are validated on both ends.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            },
+            {
+              "title": "Honest orphans \u00b7 B",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "Delete a slice and its thread becomes orphaned instead of floating.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "call_to_action$cccc1111-2222-4333-8444-555566667777",
+        "slice_type": "call_to_action",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "title": "Back to the homepage",
+          "text": [
+            {
+              "type": "paragraph",
+              "text": "The about page exists to test navigation inside the iframe.",
+              "spans": []
+            }
+          ],
+          "button": {
+            "link_type": "Document",
+            "id": "homepage",
+            "uid": null,
+            "type": "homepage",
+            "tags": [],
+            "lang": "en-us",
+            "slug": "",
+            "isBroken": false,
+            "url": "/",
+            "text": "Home"
+          }
+        },
+        "items": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "id": "page-promo",
+  "uid": "promo",
+  "url": "/promo",
+  "type": "page",
+  "href": "https://live-review-demo.cdn.prismic.io/api/v2/documents/search?ref=fixture&q=%5B%5B%3Ad+%3D+at%28document.id%2C+%22page-promo%22%29+%5D%5D",
+  "tags": [],
+  "first_publication_date": "2026-12-10T10:00:00+0000",
+  "last_publication_date": "2026-12-10T10:00:00+0000",
+  "slugs": [
+    "promo"
+  ],
+  "linked_documents": [],
+  "lang": "en-us",
+  "alternate_languages": [],
+  "data": {
+    "meta_title": "Promo \u2014 Northwind Studio",
+    "meta_description": "A bar fixed to the bottom of the viewport over flow slices and under a sticky nav.",
+    "slices": [
+      {
+        "id": "nav_bar$5c2e7a90-3d1f-4b6e-9a08-1f2e3d4c5b6a",
+        "slice_type": "nav_bar",
+        "slice_label": null,
+        "variation": "sticky",
+        "version": "initial",
+        "primary": {
+          "brand": "Northwind Studio",
+          "links": [
+            {
+              "link": {
+                "link_type": "Document",
+                "id": "page-about",
+                "uid": "about",
+                "type": "page",
+                "tags": [],
+                "lang": "en-us",
+                "slug": "about",
+                "isBroken": false,
+                "url": "/about",
+                "text": "About"
+              }
+            },
+            {
+              "link": {
+                "link_type": "Document",
+                "id": "page-promo",
+                "uid": "promo",
+                "type": "page",
+                "tags": [],
+                "lang": "en-us",
+                "slug": "promo",
+                "isBroken": false,
+                "url": "/promo",
+                "text": "Promo"
+              }
+            },
+            {
+              "link": {
+                "link_type": "Web",
+                "url": "https://prismic.io/docs",
+                "text": "Docs",
+                "target": "_blank"
+              }
+            },
+            {
+              "link": {
+                "link_type": "Web",
+                "url": "https://github.com",
+                "text": "GitHub",
+                "target": "_blank"
+              }
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "hero$6d3f8b01-4e2a-4c7f-8b19-2a3b4c5d6e7f",
+        "slice_type": "hero",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "headline": [
+            {
+              "type": "heading1",
+              "text": "Pages built from slices, reviewed where they live",
+              "spans": []
+            }
+          ],
+          "description": [
+            {
+              "type": "paragraph",
+              "text": "This is a demo site standing in for a customer's Prismic site. Open it inside Live Review to comment on any slice and watch pins follow their slice when the page changes.",
+              "spans": []
+            }
+          ],
+          "background_image": {
+            "id": "img-13676185",
+            "url": "https://images.prismic.io/next-instant-start/4GFNZIWFldUGaLmn_hero_background.png?auto=format,compress",
+            "alt": "Impressionist painting of a small boat on calm water at sunrise.",
+            "copyright": null,
+            "dimensions": {
+              "width": 2048,
+              "height": 1554
+            },
+            "edit": {
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "background": "transparent"
+            }
+          },
+          "interface_image": {
+            "id": "img-53044668",
+            "url": "https://images.prismic.io/next-instant-start/b4iIhYqCiQGPjp5-_hero_interface.png?auto=format,compress",
+            "alt": "Screenshot of a page builder interface.",
+            "copyright": null,
+            "dimensions": {
+              "width": 4011,
+              "height": 2188
+            },
+            "edit": {
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "background": "transparent"
+            }
+          },
+          "logo": {}
+        },
+        "items": []
+      },
+      {
+        "id": "mixed_cards$7e4a9c12-5f3b-4d80-9c2a-3b4c5d6e7f80",
+        "slice_type": "mixed_cards",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "heading": [
+            {
+              "type": "heading2",
+              "text": "Mixed cards",
+              "spans": []
+            }
+          ],
+          "items": [
+            {
+              "kind": "Stat",
+              "quote_text": null,
+              "quote_author": null,
+              "stat_value": "98%",
+              "stat_label": "of comments land on a slice, not a pixel",
+              "image": {}
+            },
+            {
+              "kind": "Quote",
+              "quote_text": "Review the page, not a screenshot of it.",
+              "quote_author": "Anna, content lead",
+              "stat_value": null,
+              "stat_label": null,
+              "image": {}
+            },
+            {
+              "kind": "Image",
+              "quote_text": null,
+              "quote_author": null,
+              "stat_value": null,
+              "stat_label": null,
+              "image": {
+                "id": "img-13676185",
+                "url": "https://images.prismic.io/next-instant-start/4GFNZIWFldUGaLmn_hero_background.png?auto=format,compress",
+                "alt": "Boat on calm water at sunrise.",
+                "copyright": null,
+                "dimensions": {
+                  "width": 2048,
+                  "height": 1554
+                },
+                "edit": {
+                  "x": 0,
+                  "y": 0,
+                  "zoom": 1,
+                  "background": "transparent"
+                }
+              }
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "card_grid$8f5bad23-6a4c-4e91-ad3b-4c5d6e7f8091",
+        "slice_type": "card_grid",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "cards": [
+            {
+              "title": "Slice-anchored",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "Pins and cursors are stored as a slice id plus ratios inside its box.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            },
+            {
+              "title": "Cross-origin",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "The site and the review app are different sites; messages are validated on both ends.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            },
+            {
+              "title": "Honest orphans",
+              "description": [
+                {
+                  "type": "paragraph",
+                  "text": "Delete a slice and its thread becomes orphaned instead of floating.",
+                  "spans": []
+                }
+              ],
+              "image": {}
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "split_feature$bc8ed056-9d7f-41c4-9a6e-7f8091a2b3c4",
+        "slice_type": "split_feature",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "heading": "Two roots, one slice",
+          "text": [
+            {
+              "type": "paragraph",
+              "text": "This slice renders a section and an aside with no wrapper and no data-slice-id. The overlay has to find it through the comment markers @prismicio/react inserts after hydration.",
+              "spans": []
+            }
+          ],
+          "aside_title": "Why it matters",
+          "aside_text": [
+            {
+              "type": "paragraph",
+              "text": "Markers can end up in different parents. A sibling walk finds nothing; a DOM Range spans them in document order.",
+              "spans": []
+            }
+          ]
+        },
+        "items": []
+      },
+      {
+        "id": "call_to_action$cd9fe167-ae80-42d5-ab7f-8091a2b3c4d5",
+        "slice_type": "call_to_action",
+        "slice_label": null,
+        "variation": "shared",
+        "version": "initial",
+        "primary": {
+          "block": {
+            "link_type": "Document",
+            "id": "cta-block-1",
+            "uid": "try-it",
+            "type": "cta_block",
+            "tags": [],
+            "lang": "en-us",
+            "slug": "try-it",
+            "isBroken": false,
+            "data": {
+              "title": "Try it with a colleague",
+              "text": [
+                {
+                  "type": "paragraph",
+                  "text": "Open the same room as Anna and Boris and watch the cursors.",
+                  "spans": []
+                }
+              ],
+              "button": {
+                "link_type": "Web",
+                "url": "https://127.0.0.1:5173",
+                "text": "Open Live Review",
+                "target": "_blank"
+              }
+            }
+          }
+        },
+        "items": []
+      },
+      {
+        "id": "resource_links$9a6cbe34-7b5d-4fa2-be4c-5d6e7f8091a2",
+        "slice_type": "resource_links",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "resources": [
+            {
+              "title": "Spec",
+              "description": "The build spec with every trade-off.",
+              "link": {
+                "link_type": "Web",
+                "url": "https://github.com",
+                "text": "Read the spec",
+                "target": "_blank"
+              }
+            },
+            {
+              "title": "Prismic slices",
+              "description": "How Prismic keeps pages flat on purpose.",
+              "link": {
+                "link_type": "Web",
+                "url": "https://prismic.io/docs/slices",
+                "text": "Prismic docs",
+                "target": "_blank"
+              }
+            }
+          ],
+          "cta_heading": "Resources",
+          "cta_link": {
+            "link_type": "Web",
+            "url": "https://github.com",
+            "text": "GitHub",
+            "target": "_blank"
+          }
+        },
+        "items": []
+      },
+      {
+        "id": "promo_bar$ab7dcf45-8c6e-40b3-8f5d-6e7f8091a2b3",
+        "slice_type": "promo_bar",
+        "slice_label": null,
+        "variation": "default",
+        "version": "initial",
+        "primary": {
+          "message": "Winter release: slice-anchored review for every page. This bar is fixed to the bottom of the viewport.",
+          "link": {
+            "link_type": "Document",
+            "id": "page-about",
+            "uid": "about",
+            "type": "page",
+            "tags": [],
+            "lang": "en-us",
+            "slug": "about",
+            "isBroken": false,
+            "url": "/about",
+            "text": "Learn more"
+          }
+        },
+        "items": []
+      }
+    ]
+  }
+}

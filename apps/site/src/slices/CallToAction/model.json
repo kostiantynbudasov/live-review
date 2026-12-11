@@ -1,0 +1,65 @@
+{
+  "id": "call_to_action",
+  "name": "Call To Action",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        },
+        "button": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Button"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "Shared",
+      "docURL": "",
+      "id": "shared",
+      "imageUrl": "",
+      "name": "Shared",
+      "primary": {
+        "block": {
+          "config": {
+            "customtypes": [
+              {
+                "fields": [
+                  "title",
+                  "text",
+                  "button"
+                ],
+                "id": "cta_block"
+              }
+            ],
+            "label": "CTA block",
+            "select": "document"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

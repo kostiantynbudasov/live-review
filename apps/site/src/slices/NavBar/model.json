@@ -1,0 +1,71 @@
+{
+  "id": "nav_bar",
+  "name": "Nav Bar",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "brand": {
+          "config": {
+            "label": "Brand"
+          },
+          "type": "Text"
+        },
+        "links": {
+          "config": {
+            "fields": {
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Links"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    },
+    {
+      "description": "Sticky",
+      "docURL": "",
+      "id": "sticky",
+      "imageUrl": "",
+      "name": "Sticky",
+      "primary": {
+        "brand": {
+          "config": {
+            "label": "Brand"
+          },
+          "type": "Text"
+        },
+        "links": {
+          "config": {
+            "fields": {
+              "link": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "label": "Link"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Links"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

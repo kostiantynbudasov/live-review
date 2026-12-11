@@ -1,0 +1,43 @@
+{
+  "id": "split_feature",
+  "name": "Split Feature",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading"
+          },
+          "type": "Text"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        },
+        "aside_title": {
+          "config": {
+            "label": "Aside title"
+          },
+          "type": "Text"
+        },
+        "aside_text": {
+          "config": {
+            "label": "Aside text",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
