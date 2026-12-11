@@ -1,0 +1,32 @@
+{
+  "name": "@live-review/review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build && vite build -c vite.overlay.config.ts",
+    "build:overlay": "vite build -c vite.overlay.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@live-review/protocol": "workspace:*",
+    "@liveblocks/client": "3.25.2",
+    "@liveblocks/node": "3.25.2",
+    "@liveblocks/react": "3.25.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@live-review/overlay": "workspace:*",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

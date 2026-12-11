@@ -1,0 +1,19 @@
+{
+  "rewrites": [{ "source": "/r/:room", "destination": "/index.html" }],
+  "crons": [{ "path": "/api/cleanup", "schedule": "0 4 * * *" }],
+  "headers": [
+    {
+      "source": "/overlay/v1.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; frame-src https://live-review-site.vercel.app; connect-src 'self' https://*.liveblocks.io wss://*.liveblocks.io; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ]
+}

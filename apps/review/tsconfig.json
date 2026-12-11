@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["vite/client", "vitest/globals", "node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "src",
+    "server",
+    "api",
+    "vite",
+    "vite.config.ts",
+    "vite.overlay.config.ts",
+    "vitest.config.ts"
+  ]
+}
