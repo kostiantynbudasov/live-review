@@ -1,0 +1,37 @@
+name: Production smoke
+
+# The deployed demo, read-only (SPEC §14.3): a fresh room must reach `collab: live` with the
+# eight published slices and one auth call, and the two apps' CSPs must name each other. A red run
+# is how a missing or refused key, a spent rooms quota or a broken deploy reaches the owner. Its
+# own workflow and concurrency group, so a push to main never cancels the nightly run.
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-production
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm smoke
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: smoke-traces
+          path: test-results/
