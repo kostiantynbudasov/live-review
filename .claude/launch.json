@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@live-review/site", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "review",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@live-review/review", "dev"],
+      "port": 5173,
+      "url": "http://127.0.0.1:5173"
+    }
+  ]
+}

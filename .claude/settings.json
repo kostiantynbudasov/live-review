@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git tag *)",
+      "Bash(git merge *)",
+      "Bash(git * commit *)",
+      "Bash(git * push *)",
+      "Bash(git * tag *)",
+      "Bash(git * merge *)",
+      "Bash(git rebase *)",
+      "Bash(git * rebase *)",
+      "Bash(git reset --hard *)",
+      "Bash(git * reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr create *)",
+      "Bash(find * -delete*)",
+      "Bash(pnpm publish *)",
+      "Bash(npx prismic push *)",
+      "Bash(npx prismic init *)",
+      "Bash(vercel *)",
+      "Bash(npx vercel *)",
+      "Edit(.env)",
+      "Edit(.size-limit.json)",
+      "Edit(escape-hatches.json)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/hooks/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|NotebookEdit|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/one-way-door.mjs\"",
+            "timeout": 10,
+            "onFailure": "block",
+            "statusMessage": "Checking for one-way doors"
+          }
+        ]
+      }
+    ]
+  }
+}
