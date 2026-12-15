@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import {
+  ellipsisFits,
   inside,
   openRoom,
   preview,
@@ -216,6 +217,68 @@ test.describe('review app states (SPEC §12.1)', () => {
           ),
         ).toBe(`${size.width}×${size.height}`);
       }
+    }
+  });
+
+  test('[spec 12.1] the local-mode note gives way: one line inside the top bar at every width, cut with an ellipsis, its full text in its title', async ({
+    page,
+  }) => {
+    const text = 'Local mode — presence and shared comments need a Liveblocks key';
+    for (const roomId of ['lr-demo:abcdefgh23456ijk', `lr-demo:${'m'.repeat(16)}`]) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`${REVIEW}/r/${encodeURIComponent(roomId)}?as=anna&lr-debug=1`);
+      await expect(page.getByTestId('hud')).toContainText('bridge: connected');
+      const note = page.getByText(text, { exact: true });
+      // A cut note stays readable on hover.
+      await expect(note).toHaveAttribute('title', new RegExp(`^${text}`));
+      for (const size of [
+        { width: 1440, height: 900 },
+        { width: 1280, height: 800 },
+        { width: 1024, height: 768 },
+        { width: 900, height: 700 },
+        { width: 760, height: 700 },
+      ]) {
+        await page.setViewportSize(size);
+        await expect
+          .poll(
+            () =>
+              note.evaluate((el) => {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+                const n = el.getBoundingClientRect();
+                const bar = el.closest('.topbar')!.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                return {
+                  lines: lines.size,
+                  insideBar:
+                    n.top >= bar.top &&
+                    n.bottom <= bar.bottom &&
+                    n.left >= bar.left &&
+                    n.right <= bar.right,
+                  // an ellipsis is painted only where the overflow is clipped
+                  cut: `${cs.overflowX} ${cs.textOverflow}`,
+                };
+              }),
+            { message: `${roomId} note at ${size.width}×${size.height}` },
+          )
+          .toEqual({ lines: 1, insideBar: true, cut: 'hidden ellipsis' });
+        // …and the ellipsis is drawn, not clipped letters: the cut note keeps room for "…".
+        expect(await ellipsisFits(note), `${roomId} ellipsis at ${size.width}×${size.height}`).toBe(
+          true,
+        );
+      }
+      // With room to spare the note is whole, and the controls keep to the right end of the bar.
+      await page.setViewportSize({ width: 1920, height: 1080 });
+      await expect.poll(() => textOverflow(note), { message: `${roomId} note at 1920` }).toBe(0);
+      await expect
+        .poll(() =>
+          page.locator('.topbar').evaluate((bar) => {
+            const last = bar.lastElementChild!.getBoundingClientRect().right;
+            return Math.round(bar.getBoundingClientRect().right - last);
+          }),
+        )
+        .toBe(16);
     }
   });
 

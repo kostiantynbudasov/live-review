@@ -99,6 +99,35 @@ export function textOverflow(locator: Locator) {
   });
 }
 
+/**
+ * Whether a cut text can show its ellipsis: true when the text fits, or when the content box is at
+ * least as wide as "…" in the element's own font. A computed `text-overflow: ellipsis` holds even
+ * when the box is too narrow for one, and the browser then shows clipped letters instead.
+ */
+export function ellipsisFits(locator: Locator) {
+  return locator.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const box =
+      el.getBoundingClientRect().width -
+      ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+        .map((k) => parseFloat(cs[k as 'paddingLeft']))
+        .reduce((a, b) => a + b, 0);
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    if (range.getBoundingClientRect().width <= box) return true;
+    const probe = document.createElement('span');
+    probe.textContent = '…';
+    probe.style.font = cs.font;
+    probe.style.letterSpacing = cs.letterSpacing;
+    probe.style.position = 'absolute';
+    probe.style.whiteSpace = 'nowrap';
+    document.body.append(probe);
+    const ellipsis = probe.getBoundingClientRect().width;
+    probe.remove();
+    return box >= ellipsis;
+  });
+}
+
 /** Enters comment mode and clicks at a point inside a slice; returns the click point. */
 export async function placePin(page: Page, type: string, dx = 0.5, dy = 0.5) {
   await page.getByRole('button', { name: 'Comment mode' }).click();

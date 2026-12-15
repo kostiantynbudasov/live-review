@@ -57,12 +57,11 @@ export function TopBar({
       {localMode && (
         <span
           className="local-note"
-          title="Add LIVEBLOCKS_SECRET_KEY to .env for presence and shared comments"
+          title={`${LOCAL_MODE_NOTE}: add LIVEBLOCKS_SECRET_KEY to .env`}
         >
           {LOCAL_MODE_NOTE}
         </span>
       )}
-      <span className="spacer" />
       <ul className="peers" aria-label="People here">
         {avatars.map((a) => (
           <li

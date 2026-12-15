@@ -111,12 +111,17 @@ a {
   height: 100vh;
 }
 /* The top bar does not widen the page down to a 760 px window (SPEC §12.1): it may shrink below
-   its content, and the room id, an unbreakable 24-character string, gives way with an ellipsis.
-   Flexbox has no shrink order and shares any deficit in proportion to factor × size, so a non-zero
-   factor always cuts the id by a fraction of a pixel, enough for an ellipsis. From 1024 px the id
-   does not shrink at all and the other items give way (the local-mode note wraps): measured, the
-   bar with the widest id fits down to 985 px in local mode. Below 1024 px the id shrinks least of
-   all the items, with an ellipsis (its `title` shows it whole). */
+   its content. Flexbox has no shrink order and shares any deficit in proportion to factor × size,
+   so the order comes from flex bases and minimum sizes instead:
+   1. The local-mode note has a flex basis of 0: it takes only the space left once every other
+      item has its full width, up to its own width (`max-width: max-content`), on one line with an
+      ellipsis (its `title` has the full text). Peers carry the auto margin that pushes the right
+      group, so the note gets all of that space, not half of it as with a growing spacer.
+   2. Then the labelled controls shrink and wrap their labels.
+   3. The room id, an unbreakable 24-character string, shrinks least, and from 1024 px not at all.
+      A non-zero shrink factor always cuts it by a fraction of a pixel, enough for an ellipsis, so
+      below 1024 px it shrinks together with the labels, by a tiny factor (its `title` shows it).
+   The 1024 px bound depends on the font; its margin is measured in ADR-013. */
 .topbar {
   grid-column: 1 / -1;
   min-width: 0;
@@ -141,9 +146,6 @@ a {
   .topbar h1 {
     flex-shrink: 0;
   }
-}
-.topbar .spacer {
-  flex: 1;
 }
 .topbar .me {
   display: inline-flex;
@@ -419,6 +421,15 @@ a {
 }
 
 .local-note {
+  flex: 1 1 0;
+  /* At its narrowest the note keeps room for an ellipsis in its own font, so it reads "L…";
+     with no room at all it showed a clipped "Lo" in its padding (ADR-013). */
+  box-sizing: content-box;
+  min-width: 1.25em;
+  max-width: max-content;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 4px 10px;
   border-radius: 999px;
   background: #fff7ed;
@@ -428,7 +439,7 @@ a {
 .peers {
   display: inline-flex;
   gap: 4px;
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
