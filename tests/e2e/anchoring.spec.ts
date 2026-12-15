@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 import { inside, openRoom, placePin, preview, slice, waitForSettled } from './helpers';
 
 test.describe('pin follows its slice (SPEC §10, single tab, local threads)', () => {
-  test('[spec 10.6] Move up: the pin stays inside Mixed cards, which is now above Hero; Remove orphans it; Reset brings it back', async ({
+  test('[spec 10.6, 10.5] Move up: the pin stays inside Mixed cards, which is now above Hero; Remove orphans it under a one-line badge centred on Re-attach; Reset brings it back', async ({
     page,
   }) => {
     await openRoom(page);
@@ -51,6 +51,25 @@ test.describe('pin follows its slice (SPEC §10, single tab, local threads)', ()
     await expect(orphaned.getByRole('article', { name: 'Thread 1 by Anna' })).toContainText(
       'was on Mixed cards',
     );
+    // [spec 10.5] the badge sits centred on the action row, on one line, and the row fits the sidebar
+    const badge = orphaned.getByText('was on Mixed cards');
+    const badgeBox = (await badge.boundingBox())!;
+    const reattachBox = (await orphaned.getByRole('button', { name: 'Re-attach' }).boundingBox())!;
+    expect(
+      Math.abs(badgeBox.y + badgeBox.height / 2 - (reattachBox.y + reattachBox.height / 2)),
+    ).toBeLessThanOrEqual(1);
+    expect(badgeBox.height).toBeLessThan(reattachBox.height);
+    expect(
+      await badge.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      }),
+    ).toBe(1);
+    const sidebar = (await page.getByRole('complementary', { name: 'Threads' }).boundingBox())!;
+    for (const item of await orphaned.getByRole('article').locator('.actions > *').all()) {
+      expect(inside((await item.boundingBox())!, sidebar, 0)).toBe(true);
+    }
 
     // Reset → back
     await page.getByRole('button', { name: 'Simulated edit' }).click();

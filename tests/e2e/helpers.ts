@@ -3,6 +3,7 @@ import {
   type Browser,
   type BrowserContext,
   type FrameLocator,
+  type Locator,
   type Page,
 } from '@playwright/test';
 
@@ -77,6 +78,25 @@ export function inside(
     inner.x + inner.width <= outer.x + outer.width + tolerance &&
     inner.y + inner.height <= outer.y + outer.height + tolerance
   );
+}
+
+/**
+ * How far an element's text overflows its content box, in fractional pixels (0 when it fits).
+ * `scrollWidth`/`clientWidth` are rounded and miss the fraction of a pixel that is enough for the
+ * browser to paint a `text-overflow` ellipsis.
+ */
+export function textOverflow(locator: Locator) {
+  return locator.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const cs = getComputedStyle(el);
+    const box =
+      el.getBoundingClientRect().width -
+      ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+        .map((k) => parseFloat(cs[k as 'paddingLeft']))
+        .reduce((a, b) => a + b, 0);
+    return Math.max(0, range.getBoundingClientRect().width - box);
+  });
 }
 
 /** Enters comment mode and clicks at a point inside a slice; returns the click point. */

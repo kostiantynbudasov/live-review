@@ -110,8 +110,16 @@ a {
   grid-template-columns: 1fr 340px;
   height: 100vh;
 }
+/* The top bar does not widen the page down to a 760 px window (SPEC §12.1): it may shrink below
+   its content, and the room id, an unbreakable 24-character string, gives way with an ellipsis.
+   Flexbox has no shrink order and shares any deficit in proportion to factor × size, so a non-zero
+   factor always cuts the id by a fraction of a pixel, enough for an ellipsis. From 1024 px the id
+   does not shrink at all and the other items give way (the local-mode note wraps): measured, the
+   bar with the widest id fits down to 985 px in local mode. Below 1024 px the id shrinks least of
+   all the items, with an ellipsis (its `title` shows it whole). */
 .topbar {
   grid-column: 1 / -1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -120,9 +128,19 @@ a {
   border-bottom: 1px solid var(--line);
 }
 .topbar h1 {
+  flex-shrink: 0.001;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 14px;
   margin: 0;
   font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .topbar h1 {
+    flex-shrink: 0;
+  }
 }
 .topbar .spacer {
   flex: 1;
@@ -219,9 +237,15 @@ a {
   color: var(--muted);
   cursor: default;
 }
+/* The pane never scrolls; only the site inside the iframe does (SPEC §12.1). The frame box keeps
+   its unscaled device size and is shrunk by `transform: scale()`, which would count as scrollable
+   overflow in a scroll container. `clip` (unlike `hidden`) also refuses programmatic scrolling; a
+   non-scrolling grid item needs `min-width/min-height: 0` or the grid track grows to the frame. */
 .pane {
   position: relative;
-  overflow: auto;
+  overflow: clip;
+  min-width: 0;
+  min-height: 0;
   background: #dfe3e8;
 }
 .pane .frame-box {
@@ -234,18 +258,24 @@ a {
   border: 0;
   background: #fff;
 }
+/* A message over the frame (Loading, Blocked, Unsupported). The layer never takes the pointer and
+   never scrolls, so the site behind it, if it rendered, stays usable around the card (SPEC §12.1).
+   The card is centred by auto margins and capped at the layer's height; a card taller than a short
+   window scrolls inside itself (as a scroll container it adds no minimum height to its grid row). */
 .pane .state {
   position: absolute;
   inset: 0;
   display: grid;
-  place-content: center;
   text-align: center;
   padding: 24px;
   pointer-events: none;
 }
 .pane .state > div {
+  margin: auto;
   pointer-events: auto;
   max-width: 480px;
+  max-height: 100%;
+  overflow: auto;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -312,11 +342,14 @@ a {
 }
 .thread .actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: 8px;
 }
 .badge {
   display: inline-block;
+  white-space: nowrap;
   padding: 1px 6px;
   border-radius: 999px;
   font-size: 11px;

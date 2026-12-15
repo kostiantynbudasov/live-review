@@ -50,7 +50,7 @@ export function TopBar({
   };
   return (
     <header className="topbar">
-      <h1>{roomId}</h1>
+      <h1 title={roomId}>{roomId}</h1>
       <button type="button" className="btn" onClick={share}>
         {copied ? 'Link copied' : 'Share room'}
       </button>

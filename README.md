@@ -196,11 +196,11 @@ Trade-offs the demo makes on purpose.
 
 Known shortcomings, listed so that nobody mistakes them for finished behaviour.
 
-- **Browsers.** The automated suite runs in Chromium only; Firefox and Safari are not covered.
+- **Browsers.** The automated suite runs in Chromium only; Firefox and Safari are not covered. The review app's preview pane uses `overflow: clip` (Chrome 90, Firefox 81, Safari 16) and its stylesheet already uses `:has()` (Chrome 105, Firefox 121, Safari 15.4), so its floor is Chrome 105, Firefox 121 and Safari 16. Older browsers are untested.
 - **Expired links.** After the daily cleanup has deleted an expired room, its old link opens a new, empty room under the same id instead of the "This demo room expired" screen.
 - **Room full and mid-session expiry.** The state for an 11th connection, and the path from a room error in an open room to the expired screen, are implemented and unit-tested, but have not been seen in a browser against the live service.
 - **Thread list after a reload.** A tab that loads seconds after a comment shows it from a REST snapshot, re-read every 4 s while the tab is visible, until a reload or a new comment in that thread; `GET /api/threads` is not rate-limited ([ADR-011](docs/adr/011-thread-list-snapshot.md)).
-- **Small screens and keyboard.** A resolved pin can cover text at Mobile 390; `Tab` walks the site's links inside the frame before it reaches the sidebar; below about 800 px of window width the top bar wraps its labels.
+- **Small screens and keyboard.** A resolved pin can cover text at Mobile 390; `Tab` walks the site's links inside the frame before it reaches the sidebar; below about 800 px of window width the top bar wraps its labels, and below about 760 px its controls no longer fit, so the whole page can scroll sideways; in a live room with more than four other people that can happen in windows up to about 1150 px (estimated, not measured).
 - **Prismic end to end.** The chain "an editor publishes → the webhook fires → the site shows the change" works in production but is checked by hand, not by a test; draft previews are configured and unchecked; slice ids are assumed to stay stable when an editor reorders or republishes slices.
 - **Performance.** The site is rendered on every request (no page cache), about 0.4 s to first byte.
 - **Free-plan limits.** Liveblocks Free allows 200 comments a month for the whole account, shared by the demo and the test suite; GitHub pauses scheduled workflows after 60 days without activity, which would silence the nightly smoke. The cleanup uses Vercel Cron Jobs, which Vercel marks as legacy in favour of Schedules.
